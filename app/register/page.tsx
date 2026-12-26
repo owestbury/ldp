@@ -1,0 +1,140 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+
+export default function RegisterPage() {
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setLoading(true);
+
+    const formData = new FormData(e.currentTarget);
+    const data = {
+      name: formData.get('name'),
+      email: formData.get('email'),
+      category: formData.get('category'),
+      partner: formData.get('partner'),
+    };
+
+    try {
+      const response = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+
+      if (response.ok) {
+        setSubmitted(true);
+      } else {
+        alert('Something went wrong. Please try again.');
+      }
+    } catch (error) {
+      console.error(error);
+      alert('Network error. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <main className="min-h-screen bg-slate-950 text-white font-sans py-12 px-6 relative">
+      {/* Background Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/95 to-slate-950 z-0 pointer-events-none" />
+
+      <div className="max-w-xl mx-auto relative z-10">
+        <div className="mb-8">
+          <Link href="/" className="text-emerald-400 text-sm font-medium hover:underline">
+            &larr; Back to Home
+          </Link>
+        </div>
+
+        <div className="bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-8 shadow-2xl">
+          <h1 className="text-2xl font-bold mb-2">Tournament Registration</h1>
+          <p className="text-slate-400 text-sm mb-6">Enter your team details below to secure your entry for London International Padel 2027.</p>
+
+          {submitted ? (
+            <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 p-6 rounded-xl text-center space-y-2">
+              <h3 className="font-bold text-lg">You're Registered!</h3>
+              <p className="text-sm text-slate-300">We have sent a confirmation email with all tournament details.</p>
+              <div className="pt-4">
+                <Link href="/" className="text-xs bg-emerald-500 text-slate-950 font-bold px-4 py-2 rounded-lg">
+                  Return Home
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-300 mb-1">Team Captain Name</label>
+                <input
+                  required
+                  name="name"
+                  type="text"
+                  placeholder="John Doe"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-300 mb-1">Email Address</label>
+                <input
+                  required
+                  name="email"
+                  type="email"
+                  placeholder="john@example.com"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-300 mb-1">Partner Name</label>
+                <input
+                  required
+                  name="partner"
+                  type="text"
+                  placeholder="Jane Smith"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-300 mb-1">Tournament Category</label>
+                <select
+                  name="category"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500"
+                >
+                  <optgroup label="Group A (Advanced / Competitive)">
+                    <option value="group-a-mens">Group A: Men (16 pairs max)</option>
+                    <option value="group-a-womens">Group A: Women (8 pairs max)</option>
+                  </optgroup>
+                  <optgroup label="Group B (Intermediate)">
+                    <option value="group-b-mens">Group B: Men (16 pairs max)</option>
+                    <option value="group-b-womens">Group B: Women (8 pairs max)</option>
+                  </optgroup>
+                  <optgroup label="Group C (Improver / Recreational)">
+                    <option value="group-c-mens">Group C: Men (16 pairs max)</option>
+                    <option value="group-c-womens">Group C: Women (8 pairs max)</option>
+                  </optgroup>
+                  <optgroup label="Masters Category">
+                    <option value="over-50s-mens">Over-50s (50+): Men (16 pairs max)</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <button
+                disabled={loading}
+                type="submit"
+                className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+              >
+                {loading ? 'Processing...' : 'Complete Registration'}
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+    </main>
+  );
+}
