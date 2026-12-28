@@ -16,6 +16,10 @@ bun dev
 
 Domain: londondeafpadel.uk (cloudflare via my gmail owest...)
 
+apps script - https://script.google.com/u/0/home/projects/1KK9lj4ejWX5tg4as9u2lJnE38uoMIuWq0HjW-q6yOB2E5lu92hq-L4XT/edit
+sheet - https://docs.google.com/spreadsheets/d/1GGYw1WTyvEGJrwJMrUIj2MvAGeh5MGJON_5iKkoiYT8/edit?usp=sharing
+
+
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
