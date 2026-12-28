@@ -15,6 +15,37 @@ const VENUE = {
   ],
 };
 
+const HOTELS = [
+  {
+    name: 'Holiday Inn London - West',
+    rate: '~£71',
+    rating: '4.3/5 (3,143)',
+    parking: 'Paid (£18/24h guests)',
+    bestFor: 'Best overall stay & recovery',
+  },
+  {
+    name: 'Holiday Inn Express London - Park Royal by IHG',
+    rate: '~£107',
+    rating: '4.2/5 (1,385)',
+    parking: 'Paid (£15–£20/day)',
+    bestFor: 'Included breakfast & Tube proximity',
+  },
+  {
+    name: 'Travelodge London Acton hotel',
+    rate: '~£100',
+    rating: '3.9/5 (1,090)',
+    parking: 'Paid (ANPR rates)',
+    bestFor: 'No-frills chain near North Acton',
+  },
+  {
+    name: 'Homefield Lodge',
+    rate: '~£45–£62',
+    rating: '4.1/5 (115)',
+    parking: 'Free on-site',
+    bestFor: 'Budget drivers (mixed recent reviews)',
+  },
+];
+
 function VenueMap() {
   return (
     <div className="h-80 w-full rounded-xl overflow-hidden border border-slate-800">
@@ -88,6 +119,45 @@ export default function VenuePage() {
                 13 indoor panoramic courts with bar/café, pizza oven, gym, sauna, shop, and parking.
               </p>
             </div>
+          </div>
+        </section>
+
+        <section className="bg-slate-900/90 border border-slate-800 rounded-2xl p-8 space-y-4">
+          <div>
+            <p className="text-xs uppercase tracking-wider text-emerald-400 font-semibold">
+              Nearby Accommodation
+            </p>
+            <h2 className="text-2xl font-bold mt-1">Quick Comparison</h2>
+            <p className="text-slate-400 text-sm mt-1">
+              Approximate nightly rates and ratings for hotels near North Acton.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-slate-800 text-slate-400">
+                  <th className="py-3 pr-4 font-medium">Hotel</th>
+                  <th className="py-3 px-4 font-medium whitespace-nowrap">Approx. Nightly Rate</th>
+                  <th className="py-3 px-4 font-medium whitespace-nowrap">Rating</th>
+                  <th className="py-3 px-4 font-medium">Parking</th>
+                  <th className="py-3 pl-4 font-medium">Best For</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/80">
+                {HOTELS.map((hotel) => (
+                  <tr key={hotel.name} className="hover:bg-slate-800/30 transition-colors">
+                    <td className="py-3.5 pr-4 font-medium text-white">{hotel.name}</td>
+                    <td className="py-3.5 px-4 text-emerald-400 font-semibold whitespace-nowrap">
+                      {hotel.rate}
+                    </td>
+                    <td className="py-3.5 px-4 text-slate-300 whitespace-nowrap">{hotel.rating}</td>
+                    <td className="py-3.5 px-4 text-slate-300">{hotel.parking}</td>
+                    <td className="py-3.5 pl-4 text-slate-300">{hotel.bestFor}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </section>
       </div>
