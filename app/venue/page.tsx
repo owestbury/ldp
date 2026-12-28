@@ -1,56 +1,31 @@
-'use client';
-
-import { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
 
 const VENUE = {
   name: 'Racketeer',
   address: '55, 61 N Acton Rd, London NW10 6PH',
   phone: '07821 389179',
   website: 'https://www.racketeer.club/',
+  mapsEmbedUrl:
+    'https://maps.google.com/maps?q=55,+61+N+Acton+Rd,+London+NW10+6PH&output=embed',
   mapsUrl:
-    'https://www.google.com/maps/place//data=!4m2!3m1!1s0x487611e555522e5b:0x6043656a2d175178',
+    'https://www.google.com/maps/search/?api=1&query=Racketeer+55+61+N+Acton+Rd+London+NW10+6PH',
   hours: [
     'Monday – Saturday: 6:00 AM – 12:00 AM',
     'Sunday: 6:00 AM – 11:00 PM',
-  ],git 
-  // Approximate coordinates for North Acton Rd, NW10 6PH — verify pin placement visually
-  lat: 51.5255,
-  lng: -0.2585,
+  ],
 };
 
 function VenueMap() {
-  const mapContainerRef = useRef<HTMLDivElement | null>(null);
-  const mapInstanceRef = useRef<L.Map | null>(null);
-
-  useEffect(() => {
-    if (!mapContainerRef.current || mapInstanceRef.current) return;
-
-    const map = L.map(mapContainerRef.current).setView([VENUE.lat, VENUE.lng], 16);
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors',
-    }).addTo(map);
-
-    const marker = L.marker([VENUE.lat, VENUE.lng]).addTo(map);
-    marker.bindPopup(`<strong>${VENUE.name}</strong><br/>${VENUE.address}`).openPopup();
-
-    mapInstanceRef.current = map;
-
-    return () => {
-      map.remove();
-      mapInstanceRef.current = null;
-    };
-  }, []);
-
   return (
-    <div
-      ref={mapContainerRef}
-      className="h-80 w-full rounded-xl overflow-hidden border border-slate-800 z-0"
-      aria-label="Map showing Racketeer venue location"
-    />
+    <div className="h-80 w-full rounded-xl overflow-hidden border border-slate-800">
+      <iframe
+        title="Racketeer Google Map"
+        src={VENUE.mapsEmbedUrl}
+        className="w-full h-full border-0"
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+      />
+    </div>
   );
 }
 
@@ -110,7 +85,7 @@ export default function VenuePage() {
                 </a>
               </p>
               <p className="text-slate-400 text-xs pt-1">
-                Indoor courts with bar/café, gym, sauna, and parking options.
+                13 indoor panoramic courts with bar/café, pizza oven, gym, sauna, shop, and parking.
               </p>
             </div>
           </div>
