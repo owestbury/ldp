@@ -15,7 +15,7 @@ const VENUE = {
   hours: [
     'Monday – Saturday: 6:00 AM – 12:00 AM',
     'Sunday: 6:00 AM – 11:00 PM',
-  ],
+  ],git 
   // Approximate coordinates for North Acton Rd, NW10 6PH — verify pin placement visually
   lat: 51.5255,
   lng: -0.2585,
