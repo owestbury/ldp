@@ -18,6 +18,7 @@ const VENUE = {
 const HOTELS = [
   {
     name: 'Holiday Inn London - West',
+    url: 'https://www.ihg.com/holidayinn/hotels/gb/en/london/lonwe/hoteldetail',
     rate: '~£71',
     rating: '4.3/5 (3,143)',
     parking: 'Paid (£18/24h guests)',
@@ -25,6 +26,7 @@ const HOTELS = [
   },
   {
     name: 'Holiday Inn Express London - Park Royal by IHG',
+    url: 'https://www.ihg.com/holidayinnexpress/hotels/gb/en/london/lonpr/hoteldetail',
     rate: '~£107',
     rating: '4.2/5 (1,385)',
     parking: 'Paid (£15–£20/day)',
@@ -32,6 +34,7 @@ const HOTELS = [
   },
   {
     name: 'Travelodge London Acton hotel',
+    url: 'https://www.travelodge.co.uk/hotels/511/London-Acton-hotel',
     rate: '~£100',
     rating: '3.9/5 (1,090)',
     parking: 'Paid (ANPR rates)',
@@ -39,6 +42,7 @@ const HOTELS = [
   },
   {
     name: 'Homefield Lodge',
+    url: 'https://www.google.com/maps/search/?api=1&query=Homefield+Lodge+Acton+London',
     rate: '~£45–£62',
     rating: '4.1/5 (115)',
     parking: 'Free on-site',
@@ -147,7 +151,16 @@ export default function VenuePage() {
               <tbody className="divide-y divide-slate-800/80">
                 {HOTELS.map((hotel) => (
                   <tr key={hotel.name} className="hover:bg-slate-800/30 transition-colors">
-                    <td className="py-3.5 pr-4 font-medium text-white">{hotel.name}</td>
+                    <td className="py-3.5 pr-4 font-medium">
+                      <a
+                        href={hotel.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-emerald-400 hover:underline"
+                      >
+                        {hotel.name}
+                      </a>
+                    </td>
                     <td className="py-3.5 px-4 text-emerald-400 font-semibold whitespace-nowrap">
                       {hotel.rate}
                     </td>
