@@ -142,6 +142,10 @@ export default function Home() {
               <li className="flex items-start gap-2">
                 <span className="text-emerald-400 font-bold">•</span> <strong>Updates:</strong> Follow us on Instagram <a href="https://instagram.com/londondeafpadel" target="_blank" rel="noopener noreferrer" className="text-emerald-400 underline">@londondeafpadel</a> for schedule releases, draw announcements, and travel tips.
               </li>
+              <li className="flex items-start gap-2">
+                <span className="text-emerald-400 font-bold">•</span> <strong>Updates:</strong> Join us on Telegram <a href="https://t.me/LDP2027" target="_blank" rel="noopener noreferrer" className="text-emerald-400 underline">Telegram</a> for schedule releases, draw announcements, and travel tips.
+              </li>
+              
             </ul>
           </div>
         </section>
