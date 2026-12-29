@@ -12,8 +12,16 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
 
-    // Validate Volunteer submissions
-    if (body.type === 'volunteer') {
+    // Validate Contact submissions
+    if (body.type === 'contact') {
+      if (!body.name || !body.email || !body.message) {
+        return NextResponse.json(
+          { error: 'Name, email, and message are required.' },
+          { status: 400 }
+        );
+      }
+    } else if (body.type === 'volunteer') {
+      // Validate Volunteer submissions
       if (!body.name || !body.email) {
         return NextResponse.json(
           { error: 'Name and email are required.' },
