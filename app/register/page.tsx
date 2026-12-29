@@ -52,7 +52,7 @@ export default function RegisterPage() {
         </div>
 
         <div className="bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-8 shadow-2xl">
-          <h1 className="text-2xl font-bold mb-2">Tournament Registration</h1>
+          <h1 className="text-2xl font-bold mb-2">London 10-12 September 2027 - Tournament Registration</h1>
           <p className="text-slate-400 text-sm mb-6">Enter your team details below to secure your entry for London International Padel 2027.</p>
 
           {submitted ? (
