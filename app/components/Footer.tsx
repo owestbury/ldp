@@ -86,7 +86,8 @@ export default function Footer() {
         </div>
 
         <div className="pt-6 border-t border-slate-800/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-500">
-          <p>&copy; {new Date().getFullYear()} London Deaf Padel. All rights reserved.</p>
+          <p>&copy; 2027 London Deaf Padel. All rights reserved.</p>
+
           <p>
             Questions?{' '}
             <a
