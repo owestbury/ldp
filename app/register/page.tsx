@@ -17,6 +17,7 @@ export default function RegisterPage() {
       email: formData.get('email'),
       category: formData.get('category'),
       partner: formData.get('partner'),
+      country: formData.get('country'),
     };
 
     try {
@@ -99,6 +100,17 @@ export default function RegisterPage() {
                   className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-300 mb-1">Country</label>
+                <input
+                  required
+                  name="country"
+                  type="text"
+                  placeholder="e.g. United Kingdom, Spain, France"
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500"
+                />
+              </div>              
 
               <div>
                 <label className="block text-sm font-medium text-slate-300 mb-1">Tournament Category</label>

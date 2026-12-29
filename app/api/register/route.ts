@@ -30,7 +30,7 @@ export async function POST(req: Request) {
       }
     } else {
       // Validate Player Registration submissions
-      if (!body.name || !body.email || !body.partner || !body.category) {
+      if (!body.name || !body.email || !body.partner || !body.category || !body.country) {
         return NextResponse.json(
           { error: 'All fields are required.' },
           { status: 400 }
