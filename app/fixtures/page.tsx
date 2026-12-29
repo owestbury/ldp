@@ -15,7 +15,7 @@ const categories = [
     id: 'men-b',
     label: 'Men Category B',
     title: 'Men Category B — Fixtures & Brackets',
-    image: '/images/fixtures/menGroupB.jpeg',
+    image: '/images/fixtures/MenGroupB.jpeg',
     description: 'Group fixtures (30 mins), cross round, winners bracket & losers bracket.',
   },  
   {
