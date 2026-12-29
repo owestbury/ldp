@@ -10,6 +10,7 @@ const navItems = [
   { href: '/fixtures', label: 'Fixtures' },
   { href: '/videos', label: 'Videos' },
   { href: '/volunteer', label: 'Volunteers' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 export default function Navbar() {
