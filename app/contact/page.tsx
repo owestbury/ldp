@@ -77,7 +77,7 @@ export default function ContactPage() {
             </a>
 
             <a
-              href="https://t.me/YOUR_TELEGRAM_USERNAME"
+              href="https://t.me/LDP2027"
               target="_blank"
               rel="noopener noreferrer"
               className="flex flex-col bg-slate-950/80 border border-slate-800 hover:border-emerald-500/50 rounded-xl p-4 transition-colors"
@@ -86,7 +86,7 @@ export default function ContactPage() {
                 Telegram
               </span>
               <span className="text-emerald-400 font-medium mt-1">
-                @YOUR_TELEGRAM_USERNAME
+                @LDP2027
               </span>
             </a>
           </div>
