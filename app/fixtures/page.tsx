@@ -19,6 +19,13 @@ const categories = [
     description: 'Group fixtures (30 mins), cross round, winners bracket & losers bracket.',
   },
   {
+    id: 'men-b',
+    label: 'Men Category B',
+    title: 'Men Category B — Fixtures & Brackets',
+    image: '/images/fixtures/menGroupB.jpeg',
+    description: 'Group fixtures (30 mins), cross round, winners bracket & losers bracket.',
+  },  
+  {
     id: 'men-c',
     label: 'Men Category C',
     title: 'Men Category C — Fixtures & Brackets',
@@ -32,6 +39,20 @@ const categories = [
     image: '/images/fixtures/WomenCategory.jpeg',
     description: 'Group fixtures (30 mins), cross round, winners bracket & losers bracket.',
   },
+  {
+    id: 'women-b',
+    label: 'Women Category B',
+    title: 'Women Category B — Fixtures & Brackets',
+    image: '/images/fixtures/WomenGroupB.jpeg',
+    description: 'Group fixtures (30 mins), cross round, winners bracket & losers bracket.',
+  },
+  {
+    id: 'women-c',
+    label: 'Women Category C',
+    title: 'Women Category C — Fixtures & Brackets',
+    image: '/images/fixtures/WomenGroupC.jpeg',
+    description: 'Group fixtures (30 mins), cross round, winners bracket & losers bracket.',
+  },    
 ];
 
 export default function FixturesPage() {
