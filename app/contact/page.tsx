@@ -51,18 +51,45 @@ export default function ContactPage() {
           </Link>
         </div>
 
-        <div className="bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-8 shadow-2xl">
-          <span className="inline-block bg-emerald-500/10 text-emerald-400 font-semibold text-xs px-3 py-1 rounded-full border border-emerald-500/20 mb-3">
-            Get in Touch
-          </span>
-          <h1 className="text-2xl font-bold mb-2">Contact Us</h1>
-          <p className="text-slate-400 text-sm mb-6">
-            Have a question about London International Padel 2027, team changes, or sponsorships? Send us a message below or email{' '}
-            <a href="mailto:hello@londondeafpadel.uk" className="text-emerald-400 hover:underline">
-              hello@londondeafpadel.uk
+        <div className="bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-8 shadow-2xl space-y-6">
+          <div>
+            <span className="inline-block bg-emerald-500/10 text-emerald-400 font-semibold text-xs px-3 py-1 rounded-full border border-emerald-500/20 mb-3">
+              Get in Touch
+            </span>
+            <h1 className="text-2xl font-bold mb-2">Contact Us</h1>
+            <p className="text-slate-400 text-sm">
+              Have a question about London International Padel 2027, team changes, or sponsorships? Reach us directly or send a message below.
+            </p>
+          </div>
+
+          {/* Direct Contact Options */}
+          <div className="grid sm:grid-cols-2 gap-3 text-sm">
+            <a
+              href="mailto:hello@londondeafpadel.uk"
+              className="flex flex-col bg-slate-950/80 border border-slate-800 hover:border-emerald-500/50 rounded-xl p-4 transition-colors"
+            >
+              <span className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
+                Email
+              </span>
+              <span className="text-emerald-400 font-medium mt-1 break-all">
+                hello@londondeafpadel.uk
+              </span>
             </a>
-            .
-          </p>
+
+            <a
+              href="https://t.me/YOUR_TELEGRAM_USERNAME"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex flex-col bg-slate-950/80 border border-slate-800 hover:border-emerald-500/50 rounded-xl p-4 transition-colors"
+            >
+              <span className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
+                Telegram
+              </span>
+              <span className="text-emerald-400 font-medium mt-1">
+                @YOUR_TELEGRAM_USERNAME
+              </span>
+            </a>
+          </div>
 
           {submitted ? (
             <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 p-6 rounded-xl text-center space-y-2">
