@@ -5,13 +5,6 @@ import Image from 'next/image';
 
 const categories = [
   {
-    id: 'men-50',
-    label: 'Men 50+',
-    title: 'Men 50+ — Fixtures & Brackets',
-    image: '/images/fixtures/50+.jpeg',
-    description: 'Group fixtures (30 mins), cross round, winners bracket & losers bracket.',
-  },
-  {
     id: 'men-a',
     label: 'Men Category A',
     title: 'Men Category A — Fixtures & Brackets',
@@ -52,7 +45,14 @@ const categories = [
     title: 'Women Category C — Fixtures & Brackets',
     image: '/images/fixtures/WomenGroupC.jpeg',
     description: 'Group fixtures (30 mins), cross round, winners bracket & losers bracket.',
-  },    
+  },  
+  {
+    id: 'men-50',
+    label: 'Men 50+',
+    title: 'Men 50+ — Fixtures & Brackets',
+    image: '/images/fixtures/50+.jpeg',
+    description: 'Group fixtures (30 mins), cross round, winners bracket & losers bracket.',
+  }    
 ];
 
 export default function FixturesPage() {
