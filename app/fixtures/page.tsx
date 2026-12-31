@@ -29,7 +29,7 @@ const categories = [
     id: 'women-a',
     label: 'Women Category A',
     title: 'Women Category A — Fixtures & Brackets',
-    image: '/images/fixtures/WomenCategory.jpeg',
+    image: '/images/fixtures/WomenGroupA.jpeg',
     description: 'Group fixtures (30 mins), cross round, winners bracket & losers bracket.',
   },
   {
