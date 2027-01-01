@@ -65,7 +65,7 @@ export default function PlayersPage() {
             </p>
           </div>
 
-          {data && (
+          {/* {data && (
             <div className="flex gap-3">
               <div className="bg-slate-900 border border-emerald-500/30 rounded-xl px-5 py-3 text-center">
                 <p className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
@@ -84,7 +84,7 @@ export default function PlayersPage() {
                 </div>
               )}
             </div>
-          )}
+          )} */}
         </div>
 
         {loading && (
