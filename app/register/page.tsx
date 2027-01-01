@@ -63,9 +63,9 @@ export default function RegisterPage() {
           <Link href="/" className="text-emerald-400 text-sm font-medium hover:underline">
             &larr; Back to Home
           </Link>
-          <Link href="/players" className="text-slate-400 text-sm hover:text-emerald-400 transition-colors">
+          {/* <Link href="/players" className="text-slate-400 text-sm hover:text-emerald-400 transition-colors">
             View Registered Players &rarr;
-          </Link>
+          </Link> */}
         </div>
 
         <div className="bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-8 shadow-2xl">
