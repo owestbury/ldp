@@ -75,11 +75,22 @@ export async function POST(req: Request) {
       }
     } else {
       // Validate Player Registration submissions
-      if (!body.name || !body.email || !body.partner || !body.category || !body.country) {
+      const isLooking = Boolean(body.lookingForPartner);
+      if (
+        !body.name ||
+        !body.email ||
+        (!isLooking && !body.partner) ||
+        !body.category ||
+        !body.country
+      ) {
         return NextResponse.json(
-          { error: 'All fields are required.' },
+          { error: 'All required fields must be filled in.' },
           { status: 400 }
         );
+      }
+
+      if (isLooking && !body.partner) {
+        body.partner = 'Looking for Partner';
       }
     }
 

@@ -6,6 +6,8 @@ import Link from 'next/link';
 export default function RegisterPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [lookingForPartner, setLookingForPartner] = useState(false);
+  const [partner, setPartner] = useState('');
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -16,8 +18,9 @@ export default function RegisterPage() {
       name: formData.get('name'),
       email: formData.get('email'),
       category: formData.get('category'),
-      partner: formData.get('partner'),
+      partner: lookingForPartner ? 'Looking for Partner' : partner,
       country: formData.get('country'),
+      lookingForPartner,
     };
 
     try {
@@ -54,12 +57,16 @@ export default function RegisterPage() {
 
         <div className="bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-8 shadow-2xl">
           <h1 className="text-2xl font-bold mb-2">London 10-12 September 2027 - Tournament Registration</h1>
-          <p className="text-slate-400 text-sm mb-6">Enter your team details below to secure your entry for London International Padel 2027.</p>
+          <p className="text-slate-400 text-sm mb-6">
+            Enter your team details below to secure your entry for London International Padel 2027.
+          </p>
 
           {submitted ? (
             <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 p-6 rounded-xl text-center space-y-2">
-              <h3 className="font-bold text-lg">You're Registered!</h3>
-              <p className="text-sm text-slate-300">We have sent a confirmation email with all tournament details.</p>
+              <h3 className="font-bold text-lg">You&apos;re Registered!</h3>
+              <p className="text-sm text-slate-300">
+                We have sent a confirmation email with all tournament details.
+              </p>
               <div className="pt-4">
                 <Link href="/" className="text-xs bg-emerald-500 text-slate-950 font-bold px-4 py-2 rounded-lg">
                   Return Home
@@ -91,13 +98,32 @@ export default function RegisterPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">Partner Name</label>
+                <label className="flex items-center gap-2 text-sm text-emerald-400 font-medium mb-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={lookingForPartner}
+                    onChange={(e) => {
+                      const checked = e.target.checked;
+                      setLookingForPartner(checked);
+                      setPartner(checked ? 'Looking for Partner' : '');
+                    }}
+                    className="w-4 h-4 rounded border-slate-700 bg-slate-950 accent-emerald-500"
+                  />
+                  I don&apos;t have a partner yet (add me to the Looking for Partner list)
+                </label>
+
+                <label className="block text-sm font-medium text-slate-300 mb-1">
+                  Partner Name {lookingForPartner ? '(Optional)' : ''}
+                </label>
                 <input
-                  required
+                  required={!lookingForPartner}
+                  disabled={lookingForPartner}
                   name="partner"
                   type="text"
-                  placeholder="Jane Smith"
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500"
+                  value={partner}
+                  onChange={(e) => setPartner(e.target.value)}
+                  placeholder={lookingForPartner ? 'Listed as Looking for Partner' : 'Jane Smith'}
+                  className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500 disabled:opacity-50"
                 />
               </div>
 
@@ -110,7 +136,7 @@ export default function RegisterPage() {
                   placeholder="e.g. United Kingdom, Spain, France"
                   className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500"
                 />
-              </div>              
+              </div>
 
               <div>
                 <label className="block text-sm font-medium text-slate-300 mb-1">Tournament Category</label>
