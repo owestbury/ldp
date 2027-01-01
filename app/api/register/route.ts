@@ -1,7 +1,5 @@
 import { NextResponse } from 'next/server';
 
-export const revalidate = 60;
-
 export async function GET() {
   const webhookUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL;
   if (!webhookUrl) {
@@ -14,7 +12,7 @@ export async function GET() {
   try {
     const res = await fetch(webhookUrl, {
       method: 'GET',
-      next: { revalidate: 60 },
+      cache: 'no-store',
       redirect: 'follow',
     });
 
