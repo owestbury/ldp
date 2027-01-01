@@ -6,20 +6,28 @@ import Link from 'next/link';
 export default function RegisterPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
   const [lookingForPartner, setLookingForPartner] = useState(false);
+
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [partner, setPartner] = useState('');
+  const [country, setCountry] = useState('');
+  const [category, setCategory] = useState('group-a-mens');
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setLoading(true);
+    if (loading) return;
 
-    const formData = new FormData(e.currentTarget);
-    const data = {
-      name: formData.get('name'),
-      email: formData.get('email'),
-      category: formData.get('category'),
-      partner: lookingForPartner ? 'Looking for Partner' : partner,
-      country: formData.get('country'),
+    setLoading(true);
+    setErrorMsg('');
+
+    const payload = {
+      name: name.trim(),
+      email: email.trim(),
+      category,
+      partner: lookingForPartner ? 'Looking for Partner' : partner.trim(),
+      country: country.trim(),
       lookingForPartner,
     };
 
@@ -27,17 +35,19 @@ export default function RegisterPage() {
       const response = await fetch('/api/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify(payload),
       });
 
-      if (response.ok) {
+      const result = await response.json().catch(() => null);
+
+      if (response.ok && result?.ok !== false) {
         setSubmitted(true);
       } else {
-        alert('Something went wrong. Please try again.');
+        setErrorMsg(result?.error || 'Something went wrong. Please try again.');
       }
     } catch (error) {
       console.error(error);
-      alert('Network error. Please try again.');
+      setErrorMsg('Network error. Please check your connection and try again.');
     } finally {
       setLoading(false);
     }
@@ -49,9 +59,12 @@ export default function RegisterPage() {
       <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/95 to-slate-950 z-0 pointer-events-none" />
 
       <div className="max-w-xl mx-auto relative z-10">
-        <div className="mb-8">
+        <div className="mb-8 flex items-center justify-between">
           <Link href="/" className="text-emerald-400 text-sm font-medium hover:underline">
             &larr; Back to Home
+          </Link>
+          <Link href="/players" className="text-slate-400 text-sm hover:text-emerald-400 transition-colors">
+            View Registered Players &rarr;
           </Link>
         </div>
 
@@ -62,25 +75,47 @@ export default function RegisterPage() {
           </p>
 
           {submitted ? (
-            <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 p-6 rounded-xl text-center space-y-2">
+            <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 p-6 rounded-xl text-center space-y-3">
               <h3 className="font-bold text-lg">You&apos;re Registered!</h3>
               <p className="text-sm text-slate-300">
-                We have sent a confirmation email with all tournament details.
+                We have sent a confirmation email with tournament and payment details.
               </p>
-              <div className="pt-4">
-                <Link href="/" className="text-xs bg-emerald-500 text-slate-950 font-bold px-4 py-2 rounded-lg">
+              {lookingForPartner && (
+                <p className="text-xs text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2">
+                  You&apos;ve been added to the <strong>Looking for Partner</strong> list under your selected category.
+                </p>
+              )}
+              <div className="pt-3 flex items-center justify-center gap-3">
+                <Link
+                  href="/players"
+                  className="text-xs bg-slate-800 hover:bg-slate-700 text-white font-semibold px-4 py-2 rounded-lg transition-colors"
+                >
+                  View Players List
+                </Link>
+                <Link
+                  href="/"
+                  className="text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-2 rounded-lg transition-colors"
+                >
                   Return Home
                 </Link>
               </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
+              {errorMsg && (
+                <div className="bg-red-500/10 border border-red-500/20 text-red-400 text-sm rounded-lg px-4 py-3">
+                  {errorMsg}
+                </div>
+              )}
+
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-1">Team Captain Name</label>
+                <label className="block text-sm font-medium text-slate-300 mb-1">Team Captain / Player Name</label>
                 <input
                   required
                   name="name"
                   type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                   placeholder="John Doe"
                   className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500"
                 />
@@ -92,6 +127,8 @@ export default function RegisterPage() {
                   required
                   name="email"
                   type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   placeholder="john@example.com"
                   className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500"
                 />
@@ -133,6 +170,8 @@ export default function RegisterPage() {
                   required
                   name="country"
                   type="text"
+                  value={country}
+                  onChange={(e) => setCountry(e.target.value)}
                   placeholder="e.g. United Kingdom, Spain, France"
                   className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500"
                 />
@@ -142,6 +181,8 @@ export default function RegisterPage() {
                 <label className="block text-sm font-medium text-slate-300 mb-1">Tournament Category</label>
                 <select
                   name="category"
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
                   className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500"
                 >
                   <optgroup label="Group A (Advanced / Competitive)">

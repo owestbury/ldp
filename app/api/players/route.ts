@@ -14,10 +14,23 @@ export async function GET() {
       cache: 'no-store',
       redirect: 'follow',
     });
-    if (!res.ok) {
-      throw new Error('Failed to fetch from Google Sheets');
+
+    const text = await res.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      console.error('Apps Script GET returned non-JSON:', text.slice(0, 300));
+      return NextResponse.json(
+        { error: 'Invalid response from sheet webhook' },
+        { status: 502 }
+      );
     }
-    const data = await res.json();
+
+    if (data.error) {
+      return NextResponse.json({ error: data.error }, { status: 500 });
+    }
+
     return NextResponse.json(data);
   } catch (err) {
     console.error('Error loading players:', err);
