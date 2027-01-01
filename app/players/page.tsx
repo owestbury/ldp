@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
 type Team = {
@@ -20,19 +20,13 @@ type PlayersResponse = {
   categories: CategoryData[];
 };
 
-function isLookingForPartner(team: Team): boolean {
-  const partner = team.partner?.trim().toLowerCase() ?? '';
-  if (!partner || partner === '-') return true;
-  return /looking\s*for\s*(a\s*)?par(t?n(er)?|n?ter)/i.test(partner);
-}
-
 export default function PlayersPage() {
   const [data, setData] = useState<PlayersResponse | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/players')
+    fetch('/api/register')
       .then((res) => {
         if (!res.ok) throw new Error('Failed to load players');
         return res.json();
@@ -42,22 +36,10 @@ export default function PlayersPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  const filtered = useMemo(() => {
-    if (!data) return null;
-
-    const categories = data.categories.map((cat) => {
-      const teams = cat.teams.filter((team) => !isLookingForPartner(team));
-      return {
-        ...cat,
-        teams,
-        count: teams.length,
-      };
-    });
-
-    const totalTeams = categories.reduce((sum, cat) => sum + cat.count, 0);
-
-    return { totalTeams, categories };
-  }, [data]);
+  // Exclude "Looking for Partner" from public display
+  const visibleCategories =
+    data?.categories.filter((c) => c.name !== 'Looking for Partner') ?? [];
+  const totalTeams = visibleCategories.reduce((sum, cat) => sum + cat.count, 0);
 
   return (
     <main className="min-h-screen bg-slate-950 text-white font-sans py-12 px-6">
@@ -75,16 +57,16 @@ export default function PlayersPage() {
             </span>
             <h1 className="text-3xl font-bold">Registered Players</h1>
             <p className="text-slate-400 text-sm mt-1">
-              Teams signed up so far for London International Padel 2027.
+              Confirmed teams signed up so far for London International Padel 2027.
             </p>
           </div>
 
-          {filtered && (
+          {data && (
             <div className="bg-slate-900 border border-emerald-500/30 rounded-xl px-5 py-3 text-center">
               <p className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
                 Total Teams
               </p>
-              <p className="text-3xl font-bold text-emerald-400">{filtered.totalTeams}</p>
+              <p className="text-3xl font-bold text-emerald-400">{totalTeams}</p>
             </div>
           )}
         </div>
@@ -101,11 +83,11 @@ export default function PlayersPage() {
           </div>
         )}
 
-        {filtered && (
+        {data && (
           <div className="space-y-6">
             {/* Summary Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {filtered.categories.map((cat) => (
+              {visibleCategories.map((cat) => (
                 <div
                   key={cat.name}
                   className="bg-slate-900/90 border border-slate-800 rounded-xl p-4"
@@ -122,7 +104,7 @@ export default function PlayersPage() {
             </div>
 
             {/* Detailed Tables per Category */}
-            {filtered.categories.map((cat) => (
+            {visibleCategories.map((cat) => (
               <section
                 key={cat.name}
                 className="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden"
@@ -136,7 +118,7 @@ export default function PlayersPage() {
 
                 {cat.teams.length === 0 ? (
                   <p className="px-6 py-6 text-sm text-slate-500">
-                    No teams registered in this category yet.
+                    No confirmed teams in this category yet.
                   </p>
                 ) : (
                   <div className="overflow-x-auto">
@@ -151,7 +133,7 @@ export default function PlayersPage() {
                       </thead>
                       <tbody className="divide-y divide-slate-800/60">
                         {cat.teams.map((team, idx) => (
-                          <tr key={`${team.captain}-${team.partner}-${idx}`} className="hover:bg-slate-800/30">
+                          <tr key={idx} className="hover:bg-slate-800/30">
                             <td className="px-6 py-3 text-slate-500">{idx + 1}</td>
                             <td className="px-6 py-3 font-medium text-white">
                               {team.captain || '-'}
