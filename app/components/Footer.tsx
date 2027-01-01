@@ -5,6 +5,7 @@ const NAV_LINKS = [
   { href: '/register', label: 'Register' },
   { href: '/venue', label: 'Venue & Hotels' },
   { href: '/volunteer', label: 'Volunteer' },
+  { href: '/players', label: 'Players' },
   { href: '/contact', label: 'Contact' },
 ];
 

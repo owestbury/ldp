@@ -10,6 +10,7 @@ const navItems = [
   { href: '/fixtures', label: 'Fixtures' },
   { href: '/videos', label: 'Videos' },
   { href: '/volunteer', label: 'Volunteers' },
+  { href: '/players', label: 'Players' },
   { href: '/contact', label: 'Contact' },
 ];
 
