@@ -1,5 +1,52 @@
 import { NextResponse } from 'next/server';
 
+export const revalidate = 60;
+
+export async function GET() {
+  const webhookUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+  if (!webhookUrl) {
+    return NextResponse.json(
+      { error: 'Missing GOOGLE_SHEET_WEBHOOK_URL environment variable.' },
+      { status: 503 }
+    );
+  }
+
+  try {
+    const res = await fetch(webhookUrl, {
+      method: 'GET',
+      next: { revalidate: 60 },
+      redirect: 'follow',
+    });
+
+    const text = await res.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      console.error('Apps Script GET returned non-JSON:', text.slice(0, 300));
+      return NextResponse.json(
+        { error: 'Invalid response from sheet webhook.' },
+        { status: 502 }
+      );
+    }
+
+    if (data.error) {
+      return NextResponse.json(
+        { error: data.error },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json(data);
+  } catch (err) {
+    console.error('Register GET API error:', err);
+    return NextResponse.json(
+      { error: 'Could not load registered players.' },
+      { status: 500 }
+    );
+  }
+}
+
 export async function POST(req: Request) {
   const webhookUrl = process.env.GOOGLE_SHEET_WEBHOOK_URL;
   if (!webhookUrl) {
