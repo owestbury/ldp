@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 
 type Team = {
@@ -20,13 +20,19 @@ type PlayersResponse = {
   categories: CategoryData[];
 };
 
+function isLookingForPartner(team: Team): boolean {
+  const partner = team.partner?.trim().toLowerCase() ?? '';
+  if (!partner || partner === '-') return true;
+  return /looking\s*for\s*(a\s*)?par(t?n(er)?|n?ter)/i.test(partner);
+}
+
 export default function PlayersPage() {
   const [data, setData] = useState<PlayersResponse | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('/api/register')
+    fetch('/api/players')
       .then((res) => {
         if (!res.ok) throw new Error('Failed to load players');
         return res.json();
@@ -36,14 +42,22 @@ export default function PlayersPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  const lookingForPartnerCat = data?.categories.find(
-    (c) => c.name === 'Looking for Partner'
-  );
-  const teamCategories = data?.categories.filter(
-    (c) => c.name !== 'Looking for Partner'
-  );
-  const totalPairedTeams =
-    teamCategories?.reduce((sum, cat) => sum + cat.count, 0) ?? 0;
+  const filtered = useMemo(() => {
+    if (!data) return null;
+
+    const categories = data.categories.map((cat) => {
+      const teams = cat.teams.filter((team) => !isLookingForPartner(team));
+      return {
+        ...cat,
+        teams,
+        count: teams.length,
+      };
+    });
+
+    const totalTeams = categories.reduce((sum, cat) => sum + cat.count, 0);
+
+    return { totalTeams, categories };
+  }, [data]);
 
   return (
     <main className="min-h-screen bg-slate-950 text-white font-sans py-12 px-6">
@@ -61,30 +75,18 @@ export default function PlayersPage() {
             </span>
             <h1 className="text-3xl font-bold">Registered Players</h1>
             <p className="text-slate-400 text-sm mt-1">
-              Confirmed entries so far for London International Padel 2027.
+              Teams signed up so far for London International Padel 2027.
             </p>
           </div>
 
-          {/* {data && (
-            <div className="flex gap-3">
-              <div className="bg-slate-900 border border-emerald-500/30 rounded-xl px-5 py-3 text-center">
-                <p className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
-                  Total Teams
-                </p>
-                <p className="text-3xl font-bold text-emerald-400">{totalPairedTeams}</p>
-              </div>
-              {lookingForPartnerCat && lookingForPartnerCat.count > 0 && (
-                <div className="bg-slate-900 border border-amber-500/30 rounded-xl px-5 py-3 text-center">
-                  <p className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
-                    Solo Players
-                  </p>
-                  <p className="text-3xl font-bold text-amber-400">
-                    {lookingForPartnerCat.count}
-                  </p>
-                </div>
-              )}
+          {filtered && (
+            <div className="bg-slate-900 border border-emerald-500/30 rounded-xl px-5 py-3 text-center">
+              <p className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
+                Total Teams
+              </p>
+              <p className="text-3xl font-bold text-emerald-400">{filtered.totalTeams}</p>
             </div>
-          )} */}
+          )}
         </div>
 
         {loading && (
@@ -99,110 +101,75 @@ export default function PlayersPage() {
           </div>
         )}
 
-        {data && (
+        {filtered && (
           <div className="space-y-6">
             {/* Summary Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {data.categories.map((cat) => {
-                const isSolo = cat.name === 'Looking for Partner';
-                return (
-                  <div
-                    key={cat.name}
-                    className={`bg-slate-900/90 border rounded-xl p-4 ${
-                      isSolo ? 'border-amber-500/30' : 'border-slate-800'
-                    }`}
-                  >
-                    <p className="text-xs text-slate-400 font-medium">{cat.name}</p>
-                    <p className="text-2xl font-bold text-white mt-1">
-                      {cat.count}{' '}
-                      <span className="text-xs font-normal text-slate-500">
-                        {isSolo
-                          ? cat.count === 1
-                            ? 'player'
-                            : 'players'
-                          : cat.count === 1
-                            ? 'team'
-                            : 'teams'}
-                      </span>
-                    </p>
-                  </div>
-                );
-              })}
+              {filtered.categories.map((cat) => (
+                <div
+                  key={cat.name}
+                  className="bg-slate-900/90 border border-slate-800 rounded-xl p-4"
+                >
+                  <p className="text-xs text-slate-400 font-medium">{cat.name}</p>
+                  <p className="text-2xl font-bold text-white mt-1">
+                    {cat.count}{' '}
+                    <span className="text-xs font-normal text-slate-500">
+                      {cat.count === 1 ? 'team' : 'teams'}
+                    </span>
+                  </p>
+                </div>
+              ))}
             </div>
 
             {/* Detailed Tables per Category */}
-            {data.categories.map((cat) => {
-              const isSolo = cat.name === 'Looking for Partner';
-              return (
-                <section
-                  key={cat.name}
-                  className={`bg-slate-900/90 border rounded-2xl overflow-hidden ${
-                    isSolo ? 'border-amber-500/30' : 'border-slate-800'
-                  }`}
-                >
-                  <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
-                    <h2 className="font-bold text-lg text-white">{cat.name}</h2>
-                    <span
-                      className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${
-                        isSolo
-                          ? 'bg-amber-500/10 text-amber-400 border-amber-500/20'
-                          : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
-                      }`}
-                    >
-                      {cat.count}{' '}
-                      {isSolo
-                        ? cat.count === 1
-                          ? 'Player'
-                          : 'Players'
-                        : cat.count === 1
-                          ? 'Team'
-                          : 'Teams'}
-                    </span>
-                  </div>
+            {filtered.categories.map((cat) => (
+              <section
+                key={cat.name}
+                className="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden"
+              >
+                <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+                  <h2 className="font-bold text-lg text-white">{cat.name}</h2>
+                  <span className="text-xs font-semibold bg-emerald-500/10 text-emerald-400 px-2.5 py-1 rounded-full border border-emerald-500/20">
+                    {cat.count} {cat.count === 1 ? 'Team' : 'Teams'}
+                  </span>
+                </div>
 
-                  {cat.teams.length === 0 ? (
-                    <p className="px-6 py-6 text-sm text-slate-500">
-                      {isSolo
-                        ? 'No solo players looking for a partner right now.'
-                        : 'No confirmed teams in this category yet.'}
-                    </p>
-                  ) : (
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-left text-sm">
-                        <thead className="bg-slate-950/60 text-slate-400 text-xs uppercase tracking-wider">
-                          <tr>
-                            <th className="px-6 py-3">#</th>
-                            <th className="px-6 py-3">
-                              {isSolo ? 'Player Name' : 'Team Captain'}
-                            </th>
-                            {!isSolo && <th className="px-6 py-3">Partner</th>}
-                            <th className="px-6 py-3">Country</th>
+                {cat.teams.length === 0 ? (
+                  <p className="px-6 py-6 text-sm text-slate-500">
+                    No teams registered in this category yet.
+                  </p>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-sm">
+                      <thead className="bg-slate-950/60 text-slate-400 text-xs uppercase tracking-wider">
+                        <tr>
+                          <th className="px-6 py-3">#</th>
+                          <th className="px-6 py-3">Team Captain</th>
+                          <th className="px-6 py-3">Partner</th>
+                          <th className="px-6 py-3">Country</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-800/60">
+                        {cat.teams.map((team, idx) => (
+                          <tr key={`${team.captain}-${team.partner}-${idx}`} className="hover:bg-slate-800/30">
+                            <td className="px-6 py-3 text-slate-500">{idx + 1}</td>
+                            <td className="px-6 py-3 font-medium text-white">
+                              {team.captain || '-'}
+                            </td>
+                            <td className="px-6 py-3 text-slate-300">
+                              {team.partner || '-'}
+                            </td>
+                            <td className="px-6 py-3 text-emerald-400">
+                              {team.country || '-'}
+                            </td>
                           </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-800/60">
-                          {cat.teams.map((team, idx) => (
-                            <tr key={idx} className="hover:bg-slate-800/30">
-                              <td className="px-6 py-3 text-slate-500">{idx + 1}</td>
-                              <td className="px-6 py-3 font-medium text-white">
-                                {team.captain || '-'}
-                              </td>
-                              {!isSolo && (
-                                <td className="px-6 py-3 text-slate-300">
-                                  {team.partner || '-'}
-                                </td>
-                              )}
-                              <td className="px-6 py-3 text-emerald-400">
-                                {team.country || '-'}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
-                </section>
-              );
-            })}
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </section>
+            ))}
 
             <div className="text-center pt-4">
               <Link
